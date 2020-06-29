@@ -43,7 +43,7 @@ public class Jwt {
         private String clientId;
 
         /**
-         * 默认是aHVhbmdtaWFv
+         * 默认是YXV0aGVyIGlzIG1odWFuZywgcGFjZWJveCBpcyBnb29kIGZyYW1ld29yayBsaXN0LHBhY2Vib3ggc3VwcG9ydCBhbGwgZnJhbWV3b3Jr
          */
         private String secret;
 

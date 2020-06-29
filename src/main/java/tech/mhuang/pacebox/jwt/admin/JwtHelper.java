@@ -11,6 +11,7 @@ import javax.crypto.spec.SecretKeySpec;
 import javax.xml.bind.DatatypeConverter;
 import java.security.Key;
 import java.time.LocalDateTime;
+import java.util.Base64;
 import java.util.Map;
 
 /**
@@ -42,7 +43,7 @@ public class JwtHelper implements IJwtProducer {
      */
     @Override
     public Map<String, Object> parse(String jsonWebToken) {
-        return Jwts.parser().setSigningKey(DatatypeConverter.parseBase64Binary(jwt.getSecret()))
+        return Jwts.parserBuilder().setSigningKey(DatatypeConverter.parseBase64Binary(jwt.getSecret())).build()
                 .parseClaimsJws(jsonWebToken).getBody();
     }
 
@@ -69,17 +70,20 @@ public class JwtHelper implements IJwtProducer {
     @Override
     public String create(Map<String, Object> claims) {
         SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS512;
+
         byte[] apiKeySecretBytes = DatatypeConverter.parseBase64Binary(jwt.getSecret());
         Key signingKey = new SecretKeySpec(apiKeySecretBytes, signatureAlgorithm.getJcaName());
         JwtBuilder builder = Jwts.builder().setHeaderParam(TYPE, VALUE)
                 .setClaims(claims)
                 .setIssuer(jwt.getName())
                 .setAudience(jwt.getClientId())
-                .signWith(signatureAlgorithm, signingKey);
+                .signWith(signingKey);
 
         LocalDateTime currentTime = LocalDateTime.now();
         LocalDateTime dateTime = currentTime.plusMinutes(jwt.getExpireMinute());
         builder.setExpiration(DateTimeUtil.localDateTimeToDate(dateTime)).setNotBefore(DateTimeUtil.localDateTimeToDate(currentTime));
         return builder.compact();
     }
+
+
 }

@@ -9,7 +9,7 @@ package tech.mhuang.pacebox.jwt.admin.bean;
 public final class JwtConsts {
 
     public static final String DEFAULT_CLIENT_ID = "authToken";
-    public static final String DEFAULT_SECRET = "aHVhbmdtaWFv";
+    public static final String DEFAULT_SECRET = "YXV0aGVyIGlzIG1odWFuZywgcGFjZWJveCBpcyBnb29kIGZyYW1ld29yayBsaXN0LHBhY2Vib3ggc3VwcG9ydCBhbGwgZnJhbWV3b3Jr";
     public static final String DEFAULT_NAME = "mhuang";
     public static final String DEFAULT_TYPE = "Authorization";
     public static final String DEFAULT_HEADER_NAME = "Bearer";
