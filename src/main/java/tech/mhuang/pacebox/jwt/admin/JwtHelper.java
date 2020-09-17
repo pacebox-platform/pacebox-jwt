@@ -11,7 +11,6 @@ import javax.crypto.spec.SecretKeySpec;
 import javax.xml.bind.DatatypeConverter;
 import java.security.Key;
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.Map;
 
 /**
@@ -33,6 +32,11 @@ public class JwtHelper implements IJwtProducer {
     @Override
     public void add(Jwt.JwtBean jwt) {
         this.jwt = jwt;
+    }
+
+    @Override
+    public Jwt.JwtBean jwt() {
+        return this.jwt;
     }
 
     /**
@@ -84,6 +88,4 @@ public class JwtHelper implements IJwtProducer {
         builder.setExpiration(DateTimeUtil.localDateTimeToDate(dateTime)).setNotBefore(DateTimeUtil.localDateTimeToDate(currentTime));
         return builder.compact();
     }
-
-
 }

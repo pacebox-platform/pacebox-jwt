@@ -22,6 +22,12 @@ public interface IJwtProducer {
     void add(Jwt.JwtBean jwt);
 
     /**
+     * 获取jwt配置
+     * @return jwt配置
+     */
+    Jwt.JwtBean jwt();
+
+    /**
      * 解析token
      *
      * @param jsonWebToken token

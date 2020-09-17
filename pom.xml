@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-jwt</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <name>jwt tool</name>
     <url>http://gitee.com/pacebox/pacebox-jwt.git</url>
     <description>jwt plugin</description>
