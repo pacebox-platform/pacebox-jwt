@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-jwt</artifactId>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <name>jwt tool</name>
     <url>http://gitee.com/pacebox/pacebox-jwt.git</url>
     <description>jwt plugin</description>
@@ -13,10 +13,10 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
-        <pacebox.core.version>1.0.6</pacebox.core.version>
+        <pacebox.core.version>1.0.10</pacebox.core.version>
         <jwt.version>0.11.2</jwt.version>
-        <lombok.version>1.18.10</lombok.version>
-        <slf4j.version>1.7.28</slf4j.version>
+        <lombok.version>1.18.16</lombok.version>
+        <slf4j.version>1.7.30</slf4j.version>
     </properties>
     <dependencies>
         <dependency>

@@ -12,6 +12,11 @@ import java.util.Map;
  */
 public interface IJwtProducer {
 
+    /**
+     * 定义名称
+     *
+     * @param name 名称
+     */
     void name(String name);
 
     /**
@@ -23,6 +28,7 @@ public interface IJwtProducer {
 
     /**
      * 获取jwt配置
+     *
      * @return jwt配置
      */
     Jwt.JwtBean jwt();
