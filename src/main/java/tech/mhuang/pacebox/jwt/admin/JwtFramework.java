@@ -23,7 +23,7 @@ public class JwtFramework {
      * jwt参数
      */
     @Getter
-    private Jwt jwt;
+    private final Jwt jwt;
 
     /**
      * jwt扩展
@@ -32,7 +32,7 @@ public class JwtFramework {
     private IJwtExternal external;
 
     @Getter
-    private Map<String, IJwtProducer> producerMap = new ConcurrentHashMap<>();
+    private final Map<String, IJwtProducer> producerMap = new ConcurrentHashMap<>();
 
     /**
      * 获取对应创建key的生产类

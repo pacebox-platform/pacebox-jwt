@@ -22,7 +22,7 @@ public class JwtBuilder {
 
     public static class ProducerBuilder implements BaseBuilder<Jwt.JwtBean> {
 
-        private Jwt.JwtBean bean;
+        private final Jwt.JwtBean bean;
 
         public ProducerBuilder() {
             this.bean = new Jwt.JwtBean();
@@ -110,7 +110,7 @@ public class JwtBuilder {
      */
     public static class Builder implements BaseBuilder<JwtFramework> {
 
-        private Jwt jwt;
+        private final Jwt jwt;
 
         Builder() {
             this.jwt = new Jwt();
