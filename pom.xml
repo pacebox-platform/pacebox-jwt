@@ -5,18 +5,18 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-jwt</artifactId>
-    <version>1.0.11-jdk17</version>
+    <version>1.0.11-jdk21</version>
     <name>jwt tool</name>
-    <url>http://gitee.com/pacebox/pacebox-jwt.git</url>
+    <url>https://gitee.com/pacebox/pacebox-jwt.git</url>
     <description>jwt plugin</description>
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <java.version>17</java.version>
-        <pacebox.core.version>1.1.10-jdk17</pacebox.core.version>
-        <jwt.version>0.11.5</jwt.version>
-        <lombok.version>1.18.28</lombok.version>
-        <slf4j.version>2.0.7</slf4j.version>
+        <java.version>21</java.version>
+        <pacebox.core.version>1.1.10-jdk21</pacebox.core.version>
+        <jwt.version>0.12.5</jwt.version>
+        <lombok.version>1.18.30</lombok.version>
+        <slf4j.version>2.0.11</slf4j.version>
     </properties>
     <dependencies>
         <dependency>

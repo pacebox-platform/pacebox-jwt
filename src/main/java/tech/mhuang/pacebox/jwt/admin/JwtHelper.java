@@ -2,11 +2,12 @@ package tech.mhuang.pacebox.jwt.admin;
 
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
 import tech.mhuang.pacebox.jwt.admin.external.IJwtProducer;
 
+import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import javax.xml.bind.DatatypeConverter;
 import java.security.Key;
@@ -21,12 +22,10 @@ import java.util.Map;
  */
 public class JwtHelper implements IJwtProducer {
 
-    private String name;
     private Jwt.JwtBean jwt;
 
     @Override
     public void name(String name) {
-        this.name = name;
     }
 
     @Override
@@ -47,8 +46,10 @@ public class JwtHelper implements IJwtProducer {
      */
     @Override
     public Map<String, Object> parse(String jsonWebToken) {
-        return Jwts.parserBuilder().setSigningKey(DatatypeConverter.parseBase64Binary(jwt.getSecret())).build()
-                .parseClaimsJws(jsonWebToken).getBody();
+        SecretKey key = Keys.hmacShaKeyFor(DatatypeConverter.parseBase64Binary(jwt.getSecret()));
+        jsonWebToken = jsonWebToken.replaceAll(" ","");
+        return Jwts.parser().verifyWith(key).build()
+                .parseSignedClaims(jsonWebToken).getPayload();
     }
 
     /**
@@ -73,19 +74,17 @@ public class JwtHelper implements IJwtProducer {
      */
     @Override
     public String create(Map<String, Object> claims) {
-        SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS512;
-
         byte[] apiKeySecretBytes = DatatypeConverter.parseBase64Binary(jwt.getSecret());
-        Key signingKey = new SecretKeySpec(apiKeySecretBytes, signatureAlgorithm.getJcaName());
-        JwtBuilder builder = Jwts.builder().setHeaderParam(TYPE, VALUE)
-                .setClaims(claims)
-                .setIssuer(jwt.getName())
-                .setAudience(jwt.getClientId())
+        Key signingKey = new SecretKeySpec(apiKeySecretBytes, "HmacSHA512");
+        JwtBuilder builder = Jwts.builder().header().add(TYPE, VALUE)
+                .and().claims(claims)
+                .issuer(jwt.getName())
+                .audience().add(jwt.getClientId()).and()
                 .signWith(signingKey);
 
         LocalDateTime currentTime = LocalDateTime.now();
         LocalDateTime dateTime = currentTime.plusMinutes(jwt.getExpireMinute());
-        builder.setExpiration(DateTimeUtil.localDateTimeToDate(dateTime)).setNotBefore(DateTimeUtil.localDateTimeToDate(currentTime));
+        builder.expiration(DateTimeUtil.localDateTimeToDate(dateTime)).notBefore(DateTimeUtil.localDateTimeToDate(currentTime));
         return builder.compact();
     }
 }
