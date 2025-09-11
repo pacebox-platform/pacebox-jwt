@@ -47,7 +47,7 @@ public class JwtHelper implements IJwtProducer {
     @Override
     public Map<String, Object> parse(String jsonWebToken) {
         SecretKey key = Keys.hmacShaKeyFor(DatatypeConverter.parseBase64Binary(jwt.getSecret()));
-        jsonWebToken = jsonWebToken.replaceAll(" ","");
+        jsonWebToken = jsonWebToken.replaceAll(" ", "");
         return Jwts.parser().verifyWith(key).build()
                 .parseSignedClaims(jsonWebToken).getPayload();
     }

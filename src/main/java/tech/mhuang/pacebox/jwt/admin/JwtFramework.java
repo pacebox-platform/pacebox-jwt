@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.jwt.admin;
 
-import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
 import tech.mhuang.pacebox.jwt.admin.external.IJwtExternal;
@@ -16,22 +16,18 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class JwtFramework {
-
+    private static final Logger log = LoggerFactory.getLogger(JwtFramework.class);
     /**
      * jwt参数
      */
-    @Getter
     private final Jwt jwt;
 
     /**
      * jwt扩展
      */
-    @Getter
     private IJwtExternal external;
 
-    @Getter
     private final Map<String, IJwtProducer> producerMap = new ConcurrentHashMap<>();
 
     /**
@@ -76,5 +72,21 @@ public class JwtFramework {
             this.producerMap.put(key, jwtProducer);
         });
         log.info("JWT启动成功");
+    }
+
+    public Jwt getJwt() {
+        return jwt;
+    }
+
+    public IJwtExternal getExternal() {
+        return external;
+    }
+
+    public void setExternal(IJwtExternal external) {
+        this.external = external;
+    }
+
+    public Map<String, IJwtProducer> getProducerMap() {
+        return producerMap;
     }
 }

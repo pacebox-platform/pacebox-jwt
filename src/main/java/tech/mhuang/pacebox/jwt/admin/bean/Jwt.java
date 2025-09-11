@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.jwt.admin.bean;
 
-import lombok.Data;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -11,7 +9,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class Jwt {
 
     /**
@@ -19,10 +16,17 @@ public class Jwt {
      */
     private Map<String, JwtBean> beanMap = new ConcurrentHashMap<>();
 
+    public Map<String, JwtBean> getBeanMap() {
+        return beanMap;
+    }
+
+    public void setBeanMap(Map<String, JwtBean> beanMap) {
+        this.beanMap = beanMap;
+    }
+
     /**
      * jwt的bean
      */
-    @Data
     public static class JwtBean {
         public JwtBean() {
             this.clientId = JwtConsts.DEFAULT_CLIENT_ID;
@@ -66,5 +70,61 @@ public class Jwt {
          * 过期时间、分钟、默认30天
          */
         private Long expireMinute;
+
+        public boolean isEnable() {
+            return enable;
+        }
+
+        public void setEnable(boolean enable) {
+            this.enable = enable;
+        }
+
+        public String getClientId() {
+            return clientId;
+        }
+
+        public void setClientId(String clientId) {
+            this.clientId = clientId;
+        }
+
+        public String getSecret() {
+            return secret;
+        }
+
+        public void setSecret(String secret) {
+            this.secret = secret;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public String getType() {
+            return type;
+        }
+
+        public void setType(String type) {
+            this.type = type;
+        }
+
+        public String getHeaderName() {
+            return headerName;
+        }
+
+        public void setHeaderName(String headerName) {
+            this.headerName = headerName;
+        }
+
+        public Long getExpireMinute() {
+            return expireMinute;
+        }
+
+        public void setExpireMinute(Long expireMinute) {
+            this.expireMinute = expireMinute;
+        }
     }
 }
