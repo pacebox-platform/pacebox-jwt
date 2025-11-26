@@ -4,6 +4,7 @@ import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
+import tech.mhuang.pacebox.json.jackson.JacksonJsonService;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
 import tech.mhuang.pacebox.jwt.admin.external.IJwtProducer;
 
@@ -48,7 +49,9 @@ public class JwtHelper implements IJwtProducer {
     public Map<String, Object> parse(String jsonWebToken) {
         SecretKey key = Keys.hmacShaKeyFor(DatatypeConverter.parseBase64Binary(jwt.getSecret()));
         jsonWebToken = jsonWebToken.replaceAll(" ", "");
-        return Jwts.parser().verifyWith(key).build()
+        return Jwts.parser()
+                .json(new JacksonDeserializer(new JacksonJsonService(),Map.class))
+                .verifyWith(key).build()
                 .parseSignedClaims(jsonWebToken).getPayload();
     }
 
@@ -76,7 +79,9 @@ public class JwtHelper implements IJwtProducer {
     public String create(Map<String, Object> claims) {
         byte[] apiKeySecretBytes = DatatypeConverter.parseBase64Binary(jwt.getSecret());
         Key signingKey = new SecretKeySpec(apiKeySecretBytes, "HmacSHA512");
-        JwtBuilder builder = Jwts.builder().header().add(TYPE, VALUE)
+        JwtBuilder builder = Jwts.builder()
+                .json(new JacksonSerializer(new JacksonJsonService()))
+                .header().add(TYPE, VALUE)
                 .and().claims(claims)
                 .issuer(jwt.getName())
                 .audience().add(jwt.getClientId()).and()

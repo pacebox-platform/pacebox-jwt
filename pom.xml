@@ -16,6 +16,7 @@
         <pacebox.core.version>1.0.1-jdk25</pacebox.core.version>
         <jwt.version>0.13.0</jwt.version>
         <slf4j.version>2.0.17</slf4j.version>
+        <jackson.version>1.0.1-jdk25</jackson.version>
     </properties>
     <dependencies>
         <dependency>
@@ -33,11 +34,6 @@
             <artifactId>jjwt-impl</artifactId>
             <version>${jwt.version}</version>
         </dependency>
-        <dependency>
-            <groupId>io.jsonwebtoken</groupId>
-            <artifactId>jjwt-jackson</artifactId>
-            <version>${jwt.version}</version>
-        </dependency>
         <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -48,6 +44,11 @@
             <groupId>javax.xml.bind</groupId>
             <artifactId>jaxb-api</artifactId>
             <version>2.4.0-b180830.0359</version>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-json-jackson</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
     <licenses>
